@@ -41,8 +41,10 @@ class TaskManager:
         raise ValueError(f"Task '{title}' not found")
 
     def get_statistics(self):
-        # TODO: Implement — return {"total": N, "completed": N, "pending": N}.
-        return {}
+        total = len(self.tasks)
+        completed = sum(1 for t in self.tasks if t.completed)
+        pending = total - completed
+        return {"total": total, "completed": completed, "pending": pending}
 
     def sort_tasks(self):
         # TODO: Fix bug — sorts alphabetically which gives wrong order.

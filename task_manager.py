@@ -47,9 +47,8 @@ class TaskManager:
         return {"total": total, "completed": completed, "pending": pending}
 
     def sort_tasks(self):
-        # TODO: Fix bug — sorts alphabetically which gives wrong order.
-        #       Correct order should be high > medium > low.
-        self.tasks.sort(key=lambda t: t.priority)
+        priority_order = {'high': 0, 'medium': 1, 'low': 2}
+        self.tasks.sort(key=lambda t: priority_order[t.priority])
 
     def export_tasks(self, filename):
         # TODO: Implement — write tasks to a JSON file. Each task should be a dict

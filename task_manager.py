@@ -33,11 +33,11 @@ class TaskManager:
         return [t for t in self.tasks if t.priority == priority]
 
     def complete_task(self, title):
-        # TODO: Raise ValueError if no task with the given title exists.
         for task in self.tasks:
             if task.title == title:
                 task.mark_complete()
                 return
+        raise ValueError(f"Task not found: {title}")
 
     def get_statistics(self):
         # TODO: Implement — return {"total": N, "completed": N, "pending": N}.

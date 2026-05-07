@@ -1,5 +1,7 @@
 """A simple task manager module."""
 
+import json
+
 
 class Task:
     def __init__(self, title, priority="medium"):
@@ -51,6 +53,13 @@ class TaskManager:
         self.tasks.sort(key=lambda t: priority_order[t.priority])
 
     def export_tasks(self, filename):
-        # TODO: Implement — write tasks to a JSON file. Each task should be a dict
-        #       with "title", "priority", and "completed" keys.
-        pass
+        tasks_data = [
+            {
+                "title": task.title,
+                "priority": task.priority,
+                "completed": task.completed
+            }
+            for task in self.tasks
+        ]
+        with open(filename, 'w') as f:
+            json.dump(tasks_data, f)

@@ -30,8 +30,7 @@ class TaskManager:
         self.tasks = [t for t in self.tasks if t.title != title]
 
     def get_tasks_by_priority(self, priority):
-        # TODO: Implement — return a list of tasks matching the given priority.
-        pass
+        return [task for task in self.tasks if task.priority == priority]
 
     def complete_task(self, title):
         # TODO: Raise ValueError if no task with the given title exists.

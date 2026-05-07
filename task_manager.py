@@ -20,8 +20,9 @@ class TaskManager:
         self.tasks = []
 
     def add_task(self, title, priority="medium"):
-        # TODO: Validate priority — only "high", "medium", "low" should be accepted.
-        #       Raise ValueError for invalid priorities.
+        valid_priorities = ["high", "medium", "low"]
+        if priority not in valid_priorities:
+            raise ValueError(f"Invalid priority: {priority}. Must be one of {valid_priorities}")
         task = Task(title, priority)
         self.tasks.append(task)
         return task

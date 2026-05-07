@@ -1,5 +1,7 @@
 """A simple task manager module."""
 
+import json
+
 
 class Task:
     def __init__(self, title, priority="medium"):
@@ -20,38 +22,50 @@ class TaskManager:
         self.tasks = []
 
     def add_task(self, title, priority="medium"):
-        # TODO: Validate priority — only "high", "medium", "low" should be accepted.
-        #       Raise ValueError for invalid priorities.
+        # Validate priority to ensure only 'low', 'medium', or 'high' are accepted
+        if priority not in ["low", "medium", "high"]:
+            raise ValueError(f"Invalid priority: {priority}. Must be 'low', 'medium', or 'high'.")
         task = Task(title, priority)
         self.tasks.append(task)
         return task
 
     def remove_task(self, title):
-        # TODO: Fix bug — this keeps tasks that EQUAL the title string, but should
-        #       keep tasks whose title does NOT equal it (filter is inverted).
-        self.tasks = [t for t in self.tasks if t == title]
+        # Filter out tasks that match the given title (fixed inverted logic)
+        self.tasks = [t for t in self.tasks if t.title != title]
 
     def get_tasks_by_priority(self, priority):
-        # TODO: Implement — return a list of tasks matching the given priority.
-        pass
+        # Return all tasks that match the specified priority
+        return [task for task in self.tasks if task.priority == priority]
 
     def complete_task(self, title):
-        # TODO: Raise ValueError if no task with the given title exists.
+        # Find and mark the task as complete, or raise error if not found
         for task in self.tasks:
             if task.title == title:
                 task.mark_complete()
                 return
+        raise ValueError(f"Task not found: {title}")
 
     def get_statistics(self):
-        # TODO: Implement — return {"total": N, "completed": N, "pending": N}.
-        return {}
+        # Calculate and return statistics: total, completed, and pending task counts
+        total = len(self.tasks)
+        completed = sum(1 for task in self.tasks if task.completed)
+        pending = total - completed
+        return {"total": total, "completed": completed, "pending": pending}
 
     def sort_tasks(self):
-        # TODO: Fix bug — sorts alphabetically which gives wrong order.
-        #       Correct order should be high > medium > low.
-        self.tasks.sort(key=lambda t: t.priority)
+        # Sort tasks by priority in correct order: high > medium > low
+        priority_order = {"high": 0, "medium": 1, "low": 2}
+        self.tasks.sort(key=lambda t: priority_order[t.priority])
 
     def export_tasks(self, filename):
-        # TODO: Implement — write tasks to a JSON file. Each task should be a dict
-        #       with "title", "priority", and "completed" keys.
-        pass
+        # Export all tasks to a JSON file with title, priority, and completed status
+        tasks_data = [
+            {
+                "title": task.title,
+                "priority": task.priority,
+                "completed": task.completed
+            }
+            for task in self.tasks
+        ]
+        with open(filename, "w") as f:
+            json.dump(tasks_data, f, indent=2)

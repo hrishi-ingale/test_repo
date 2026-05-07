@@ -27,9 +27,7 @@ class TaskManager:
         return task
 
     def remove_task(self, title):
-        # TODO: Fix bug — this keeps tasks that EQUAL the title string, but should
-        #       keep tasks whose title does NOT equal it (filter is inverted).
-        self.tasks = [t for t in self.tasks if t == title]
+        self.tasks = [t for t in self.tasks if t.title != title]
 
     def get_tasks_by_priority(self, priority):
         # TODO: Implement — return a list of tasks matching the given priority.
